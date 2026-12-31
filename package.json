@@ -1,0 +1,66 @@
+{
+  "name": "sapui5-xml-to-controller-jump",
+  "displayName": "SAPUI5 XML to Controller Jump",
+  "description": "Ctrl/Cmd-click event-handler references in SAPUI5 XML views and fragments to jump straight to the controller method.",
+  "license": "MIT",
+  "version": "1.0.0",
+  "publisher": "ActiveClientMods",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ActiveClientMods/sapui5-xml-to-controller-jump.git"
+  },
+  "engines": {
+    "vscode": "^1.125.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "sapui5",
+    "openui5",
+    "fiori",
+    "xml",
+    "navigation"
+  ],
+  "activationEvents": [
+    "onLanguage:xml"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {},
+  "scripts": {
+    "vscode:prepublish": "bun run package",
+    "compile": "bun run check-types && bun run lint && node esbuild.js",
+    "watch": "npm-run-all -p watch:*",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "package": "bun run check-types && bun run lint && node esbuild.js --production",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "bun run compile-tests && bun run compile && bun run lint",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vscode-test",
+    "vsce:package": "bunx @vscode/vsce package --no-dependencies",
+    "vsce:publish": "bunx @vscode/vsce publish --no-dependencies",
+    "vsce:login": "bunx @vscode/vsce login",
+    "vsce:verify": "bunx @vscode/vsce verify-pat",
+    "ovsx:publish": "bunx ovsx publish --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.125.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "24.x",
+    "typescript-eslint": "^8.61.1",
+    "eslint": "^10.5.0",
+    "esbuild": "^0.28.1",
+    "npm-run-all": "^4.1.5",
+    "typescript": "^6.0.3",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.0.0"
+  },
+  "overrides": {
+    "diff": "^8.0.4",
+    "serialize-javascript": "^7.0.6"
+  }
+}

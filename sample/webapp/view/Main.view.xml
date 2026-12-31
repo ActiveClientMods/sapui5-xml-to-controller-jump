@@ -1,0 +1,13 @@
+<mvc:View
+	controllerName="ui5.jump.sample.controller.Main"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns="sap.m">
+	<Page title="XML to Controller Jump — Sample">
+		<content>
+			<!-- Ctrl/Cmd-click the handler names below to jump into Main.controller.js -->
+			<Button text="Say Hello" press="onSayHello" />
+			<Button text="Open Dialog" press=".onOpenDialog" />
+			<SearchField search="onSearch($event)" width="20rem" />
+		</content>
+	</Page>
+</mvc:View>

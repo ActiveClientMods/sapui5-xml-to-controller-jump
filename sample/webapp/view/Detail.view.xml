@@ -1,0 +1,10 @@
+<mvc:View
+	controllerName="ui5.jump.sample.controller.Detail"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns="sap.m">
+	<Page title="Detail" showNavButton="true">
+		<!-- These handlers resolve into the TypeScript controller Detail.controller.ts -->
+		<Button text="Save" press="onSave" />
+		<Button text="Cancel" press=".onCancel" />
+	</Page>
+</mvc:View>
